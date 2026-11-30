@@ -3,11 +3,12 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { WorkspaceService, Workspace } from '../../services/workspace.service';
+import { Header } from '../header/header';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, Header],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
@@ -20,10 +21,7 @@ export class Dashboard implements OnInit {
 
   ngOnInit() {
 
-    console.log('Dashboard loaded');
-
-    console.log('Current User:', this.authService.currentUser());
-
+    // Load user's workspaces
     this.workspaceService.getWorkspaces().subscribe({
       next: (response) => {
         console.log('Workspaces loaded:', response.data.workspaces);

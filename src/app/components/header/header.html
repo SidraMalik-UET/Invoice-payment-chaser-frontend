@@ -1,1 +1,57 @@
-<p>header works!</p>
+
+<header class="top-header">
+
+  <div class="header-actions">
+
+    <!-- Workspace Selector -->
+    <div class="workspace-selector">
+      <label for="workspaceSelect">ACTIVE WORKSPACE</label>
+
+      <div class="select-wrapper">
+        <span class="workspace-icon">▣</span>
+
+        <select
+          id="workspaceSelect"
+          [value]="workspaceService.activeWorkspace()?.id || ''"
+          (change)="onWorkspaceChange($event)"
+        >
+          <option value="" disabled>Select Workspace</option>
+
+          <option
+            *ngFor="let workspace of workspaceService.workspaces()"
+            [value]="workspace.id"
+          >
+            {{ workspace.name }}
+            {{ workspaceService.activeWorkspace()?.id === workspace.id ? '(Active)' : '' }}
+          </option>
+        </select>
+      </div>
+
+      <span class="workspace-role">
+        {{ workspaceService.activeWorkspace()?.role || 'No workspace selected' }}
+      </span>
+    </div>
+
+    <div class="header-divider"></div>
+
+    <!-- User Profile -->
+    <div class="header-profile">
+      <div class="avatar">
+        {{ authService.currentUser()?.name?.charAt(0) || 'U' }}
+      </div>
+
+      <div class="profile-details">
+        <strong>{{ authService.currentUser()?.name || 'User' }}</strong>
+        <span>{{ authService.currentUser()?.email }}</span>
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <button class="logout-button" (click)="logout()">
+      <span class="logout-icon">↪</span>
+      Logout
+    </button>
+
+  </div>
+
+</header>
