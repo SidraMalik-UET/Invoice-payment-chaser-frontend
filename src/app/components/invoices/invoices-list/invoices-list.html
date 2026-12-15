@@ -1,0 +1,216 @@
+
+<div class="invoices-layout">
+
+  <!-- Sidebar -->
+  <app-sidebar></app-sidebar>
+
+  <main class="invoices-main-content">
+
+    <!-- Header -->
+    <app-header></app-header>
+
+    <div class="invoices-page">
+
+      <!-- Page header -->
+      <div class="page-header">
+        <div>
+          <h1>Invoices</h1>
+          <p>Manage and track all your invoices.</p>
+        </div>
+
+        <a routerLink="/invoices/add" class="create-button">
+          + Create Invoice
+        </a>
+      </div>
+
+      <!-- Invoice Search -->
+      <div class="invoice-search">
+
+        <input
+          type="text"
+          placeholder="Search by invoice number or client name..."
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="searchInvoices()"
+        />
+
+        <button
+          type="button"
+          (click)="searchInvoices()"
+          [disabled]="loading">
+          Search
+        </button>
+
+        <button
+          type="button"
+          (click)="clearSearch()"
+          [disabled]="loading || !searchTerm">
+          Clear
+        </button>
+
+      </div>
+
+      <!-- Status filters -->
+      <div class="status-tabs">
+
+        <button
+          *ngFor="let tab of statusTabs"
+          type="button"
+          [class.active]="selectedStatus === tab.value"
+          (click)="changeStatus(tab.value)">
+
+          {{ tab.label }}
+
+        </button>
+
+      </div>
+
+      <!-- Loading -->
+      <div *ngIf="loading" class="message">
+        Loading invoices...
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="!loading && errorMessage" class="error-message">
+
+        {{ errorMessage }}
+
+        <button
+          type="button"
+          (click)="loadInvoices()">
+          Try Again
+        </button>
+
+      </div>
+
+      <!-- Invoice list -->
+      <div *ngIf="!loading && !errorMessage">
+
+        <div
+          *ngIf="invoices.length > 0; else emptyState"
+          class="table-container">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Client</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr
+                *ngFor="let invoice of invoices; trackBy: trackByInvoiceId">
+
+                <td class="invoice-number">
+                  {{ invoice.number }}
+                </td>
+
+                <td>
+                  {{ invoice.client?.name || 'Client #' + invoice.client_id }}
+                </td>
+
+                <td>
+                  {{ invoice.issue_date | date:'mediumDate' }}
+                </td>
+
+                <td>
+                  {{ invoice.due_date
+                    ? (invoice.due_date | date:'mediumDate')
+                    : '—' }}
+                </td>
+
+                <td class="amount">
+                  {{ (invoice.total / 100) | currency:invoice.currency }}
+                </td>
+
+                <td>
+                  <span
+                    class="status-badge"
+                    [ngClass]="'status-' + invoice.status">
+
+                    {{ getStatusLabel(invoice.status) }}
+
+                  </span>
+                </td>
+
+                <td>
+                  <a
+                    [routerLink]="['/invoices', invoice.id]"
+                    class="view-link">
+                    View
+                  </a>
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <!-- Empty state -->
+        <ng-template #emptyState>
+
+          <div class="empty-state">
+
+            <h3>No invoices found</h3>
+
+            <p>
+              No invoices match your current search or selected category.
+            </p>
+
+            <a
+              routerLink="/invoices/add"
+              class="create-button">
+              Create Your First Invoice
+            </a>
+
+          </div>
+
+        </ng-template>
+
+      </div>
+
+      <!-- Pagination -->
+      <div
+        class="pagination"
+        *ngIf="!loading && !errorMessage && totalInvoices > 0">
+
+        <span>
+          Page {{ currentPage }} of {{ lastPage }}
+          ({{ totalInvoices }} invoices)
+        </span>
+
+        <div>
+
+          <button
+            type="button"
+            [disabled]="currentPage === 1"
+            (click)="changePage(currentPage - 1)">
+            Previous
+          </button>
+
+          <button
+            type="button"
+            [disabled]="currentPage === lastPage"
+            (click)="changePage(currentPage + 1)">
+            Next
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

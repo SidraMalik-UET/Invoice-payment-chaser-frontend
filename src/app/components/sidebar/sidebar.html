@@ -1,0 +1,78 @@
+
+<aside class="sidebar">
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="brand-icon">I</div>
+    <span>Invoice<span class="brand-light">Flow</span></span>
+  </div>
+
+  <!-- Main Navigation -->
+  <div class="nav-section">
+
+    <p class="nav-label">MAIN MENU</p>
+
+    <a
+      class="nav-item"
+      routerLink="/dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <span>▦</span> Dashboard
+    </a>
+
+    <a
+      class="nav-item"
+      routerLink="/invoices"
+      routerLinkActive="active"
+    >
+      <span>▤</span> Invoices
+    </a>
+
+    <a class="nav-item">
+      <span>↗</span> Payments
+    </a>
+
+    <a class="nav-item">
+      <span>◷</span> Payment Reminders
+    </a>
+
+    <a
+      class="nav-item"
+      routerLink="/clients"
+      routerLinkActive="active"
+    >
+      <span>▣</span> Customers
+    </a>
+
+  </div>
+
+  <!-- Preferences -->
+  <div class="nav-section">
+
+    <p class="nav-label">PREFERENCES</p>
+
+    <a class="nav-item">
+      <span>⚙</span> Settings
+    </a>
+
+  </div>
+
+  <!-- Bottom Section -->
+  <div class="sidebar-bottom">
+
+    <div class="help-box">
+      <div class="help-icon">?</div>
+
+      <strong>Need assistance?</strong>
+
+      <p>
+        We're here to help you manage your business.
+      </p>
+    </div>
+
+    <p class="sidebar-footer">InvoiceFlow © 2026</p>
+
+  </div>
+
+</aside>

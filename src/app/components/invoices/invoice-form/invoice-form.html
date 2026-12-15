@@ -1,0 +1,342 @@
+
+<div class="invoice-form-layout">
+
+  <main class="invoice-form-main">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1>{{ isEditMode ? 'Edit Invoice' : 'Create Invoice' }}</h1>
+        <p>
+          {{ isEditMode
+            ? 'Update your draft invoice details.'
+            : 'Create a new invoice for your client.' }}
+        </p>
+      </div>
+
+      <a routerLink="/invoices" class="back-button">
+        ← Back to Invoices
+      </a>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-state" *ngIf="loading">
+      Loading invoice details...
+    </div>
+
+    <ng-container *ngIf="!loading">
+
+      <!-- Messages -->
+      <div class="alert alert-error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <div class="alert alert-success" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <!-- Invoice Form -->
+      <form [formGroup]="invoiceForm" (ngSubmit)="saveInvoice()">
+
+        <!-- Client and Invoice Details -->
+        <section class="form-section">
+
+          <div class="section-heading">
+            <h2>Invoice Details</h2>
+            <p>Select your client and invoice dates.</p>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="client_id">Client *</label>
+
+              <select
+                id="client_id"
+                formControlName="client_id">
+
+                <option [ngValue]="null">Select a client</option>
+
+                <option
+                  *ngFor="let client of clients"
+                  [ngValue]="client.id">
+
+                  {{ client.name }}
+                  {{ client.company ? ' - ' + client.company : '' }}
+
+                </option>
+
+              </select>
+
+              <small
+                class="field-error"
+                *ngIf="invoiceForm.get('client_id')?.touched &&
+                       invoiceForm.get('client_id')?.invalid">
+                Please select a client.
+              </small>
+
+              <small *ngIf="clients.length === 0">
+                No clients found. Please add a client first.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label for="currency">Currency *</label>
+
+              <input
+                id="currency"
+                type="text"
+                maxlength="3"
+                formControlName="currency"
+                placeholder="USD">
+
+            </div>
+
+            <div class="form-group">
+              <label for="issue_date">Issue Date *</label>
+
+              <input
+                id="issue_date"
+                type="date"
+                formControlName="issue_date">
+
+            </div>
+
+            <div class="form-group">
+              <label for="due_date">Due Date</label>
+
+              <input
+                id="due_date"
+                type="date"
+                formControlName="due_date">
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Invoice Items -->
+        <section class="form-section">
+
+          <div class="section-heading items-heading">
+            <div>
+              <h2>Invoice Items</h2>
+              <p>Add the products or services being billed.</p>
+            </div>
+
+            <button
+              type="button"
+              class="add-item-button"
+              (click)="addItem()">
+
+              + Add Item
+
+            </button>
+          </div>
+
+          <div formArrayName="items">
+
+            <div
+              class="invoice-item"
+              *ngFor="let item of items.controls; let i = index"
+              [formGroupName]="i">
+
+              <div class="item-number">
+                Item {{ i + 1 }}
+              </div>
+
+              <div class="item-fields">
+
+                <div class="form-group description-field">
+                  <label>Description *</label>
+
+                  <input
+                    type="text"
+                    formControlName="description"
+                    placeholder="Enter item description">
+
+                  <small
+                    class="field-error"
+                    *ngIf="item.get('description')?.touched &&
+                           item.get('description')?.invalid">
+                    Description is required.
+                  </small>
+                </div>
+
+                <div class="form-group">
+                  <label>Quantity *</label>
+
+                  <input
+                    type="number"
+                    min="0.001"
+                    step="0.001"
+                    formControlName="quantity"
+                    placeholder="1">
+                </div>
+
+                <div class="form-group">
+                  <label>Unit Price *</label>
+
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    formControlName="unit_price"
+                    placeholder="0">
+                </div>
+
+                <div class="form-group">
+                  <label>Tax (%)</label>
+
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    formControlName="tax_rate"
+                    placeholder="0">
+                </div>
+
+              </div>
+
+              <div class="item-footer">
+
+                <span>
+                  Line Subtotal:
+                  {{ getItemSubtotal(i) | number:'1.2-2' }}
+                  {{ invoiceForm.get('currency')?.value }}
+                </span>
+
+                <button
+                  type="button"
+                  class="remove-item-button"
+                  [disabled]="items.length === 1"
+                  (click)="removeItem(i)">
+
+                  Remove
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Discount and Notes -->
+        <section class="form-section">
+
+          <div class="section-heading">
+            <h2>Additional Information</h2>
+            <p>Add a discount or notes for your client.</p>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="discount_total">
+                Discount (minor currency units)
+              </label>
+
+              <input
+                id="discount_total"
+                type="number"
+                min="0"
+                step="1"
+                formControlName="discount_total"
+                placeholder="0">
+
+              <small>
+                For USD, 1000 means $10.00.
+              </small>
+            </div>
+
+            <div class="form-group notes-field">
+              <label for="notes">Notes</label>
+
+              <textarea
+                id="notes"
+                rows="3"
+                formControlName="notes"
+                placeholder="Add payment instructions or other notes...">
+              </textarea>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Invoice Summary -->
+        <section class="form-section invoice-summary">
+
+          <h2>Invoice Summary</h2>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>
+              {{ subtotal | number:'1.2-2' }}
+              {{ invoiceForm.get('currency')?.value }}
+            </span>
+          </div>
+
+          <div class="summary-row">
+            <span>Tax</span>
+            <span>
+              {{ taxTotal | number:'1.2-2' }}
+              {{ invoiceForm.get('currency')?.value }}
+            </span>
+          </div>
+
+          <div class="summary-row">
+            <span>Discount</span>
+            <span>
+              {{ (invoiceForm.get('discount_total')?.value || 0) | number:'1.2-2' }}
+              {{ invoiceForm.get('currency')?.value }}
+            </span>
+          </div>
+
+          <div class="summary-row total-row">
+            <strong>Grand Total</strong>
+            <strong>
+              {{ grandTotal | number:'1.2-2' }}
+              {{ invoiceForm.get('currency')?.value }}
+            </strong>
+          </div>
+
+          <small class="summary-note">
+            Amounts are displayed in minor currency units.
+            Final totals are calculated by the server.
+          </small>
+
+        </section>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+
+          <a routerLink="/invoices" class="cancel-button">
+            Cancel
+          </a>
+
+          <button
+            type="submit"
+            class="save-button"
+            [disabled]="saving || loading">
+
+            {{ saving
+              ? 'Saving...'
+              : (isEditMode ? 'Update Invoice' : 'Save Invoice') }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </ng-container>
+
+  </main>
+
+</div>

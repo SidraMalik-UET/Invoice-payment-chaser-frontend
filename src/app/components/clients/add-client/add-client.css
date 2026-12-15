@@ -1,0 +1,182 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f8f3eb;
+  color: #382c25;
+}
+
+.form-page {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 36px 28px 60px;
+}
+
+.page-heading {
+  margin-bottom: 28px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #b65e43;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.page-heading p {
+  margin-top: 8px;
+  color: #88776b;
+}
+
+.form-section {
+  background: #fffdf9;
+  border: 1px solid #eadfd3;
+  border-radius: 14px;
+  padding: 26px;
+  margin-bottom: 22px;
+}
+
+.form-section h2 {
+  margin: 0 0 24px;
+  font-size: 19px;
+  color: #49372d;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #57453a;
+}
+
+.form-group input:not([type="checkbox"]),
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #dfd2c5;
+  border-radius: 8px;
+  background: #fff;
+  color: #382c25;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #bd7055;
+  box-shadow: 0 0 0 3px rgba(189, 112, 85, 0.12);
+}
+
+.field-error {
+  color: #b42318;
+  font-size: 12px;
+}
+
+.field-hint {
+  color: #8c7b70;
+  font-size: 12px;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.checkbox-group input {
+  accent-color: #b96549;
+  width: 16px;
+  height: 16px;
+}
+
+.error-message {
+  padding: 12px 16px;
+  background: #fff0ed;
+  color: #b42318;
+  border-radius: 8px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+}
+
+.cancel-button,
+.form-actions button {
+  padding: 12px 22px;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cancel-button {
+  color: #6d594d;
+  border: 1px solid #dfd2c5;
+  background: #fffdf9;
+}
+
+.form-actions button {
+  border: none;
+  background: #b96549;
+  color: white;
+}
+
+.form-actions button:hover {
+  background: #a65339;
+}
+
+.form-actions button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+  .form-page {
+    padding: 24px 16px 40px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+}

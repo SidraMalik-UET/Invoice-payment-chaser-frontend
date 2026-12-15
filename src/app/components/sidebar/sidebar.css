@@ -1,0 +1,159 @@
+
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.sidebar {
+  width: 255px;
+  min-height: 100vh;
+  background: #49352D;
+  color: #FFFDF9;
+  padding: 30px 19px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 60px;
+  padding-left: 7px;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  background: #B9684F;
+  color: white;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+.brand-light {
+  color: #D9A18E;
+}
+
+.nav-section {
+  margin-bottom: 35px;
+}
+
+.nav-label {
+  color: #BBA89B;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding-left: 12px;
+  margin-bottom: 15px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  margin-bottom: 7px;
+  border-radius: 9px;
+  color: #E4D8CF;
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nav-item span {
+  width: 21px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #B9684F;
+  color: white;
+}
+
+.nav-item.active {
+  box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.help-box {
+  background: #60483D;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 17px;
+  border-radius: 12px;
+}
+
+.help-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #B9684F;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.help-box strong {
+  font-size: 13px;
+}
+
+.help-box p {
+  color: #D9C4B2;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.sidebar-footer {
+  text-align: center;
+  color: #BBA89B;
+  font-size: 10px;
+  margin-top: 25px;
+}
+
+@media (max-width: 1000px) {
+  .sidebar {
+    width: 220px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 17px;
+  }
+
+  .brand {
+    margin-bottom: 20px;
+  }
+
+  .nav-section {
+    margin-bottom: 12px;
+  }
+
+  .nav-item {
+    display: inline-flex;
+    padding: 9px 10px;
+    margin-right: 3px;
+    font-size: 11px;
+  }
+
+  .nav-label,
+  .sidebar-bottom {
+    display: none;
+  }
+}

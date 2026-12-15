@@ -7,17 +7,17 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const token = localStorage.getItem('token');
 
-  // Access the existing WorkspaceService
   const workspaceService = inject(WorkspaceService);
 
-  // Get the currently active workspace ID
-  const workspaceId = workspaceService.activeWorkspace()?.id;
-  
-console.log('Active Workspace:', workspaceService.activeWorkspace());
-console.log('Workspace ID:', workspaceId);
-  
+  // First check the active workspace signal.
+  // If unavailable, use the saved workspace ID.
+  const workspaceId =
+    workspaceService.activeWorkspace()?.id ??
+    localStorage.getItem('activeWorkspaceId');
 
-  // Prepare request headers
+  console.log('Active Workspace:', workspaceService.activeWorkspace());
+  console.log('Workspace ID sent:', workspaceId);
+
   const headers: Record<string, string> = {
     Accept: 'application/json'
   };
@@ -26,11 +26,10 @@ console.log('Workspace ID:', workspaceId);
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  if (workspaceId !== undefined) {
+  if (workspaceId) {
     headers['X-Workspace-Id'] = String(workspaceId);
   }
 
-  // Clone the request with updated headers
   const clonedRequest = req.clone({
     setHeaders: headers
   });

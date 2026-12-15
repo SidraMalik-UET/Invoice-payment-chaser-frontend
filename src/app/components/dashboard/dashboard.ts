@@ -4,11 +4,13 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { WorkspaceService, Workspace } from '../../services/workspace.service';
 import { Header } from '../header/header';
+import { Sidebar } from '../../components/sidebar/sidebar';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, Header],
+  imports: [CommonModule, Header,  Sidebar, RouterLink,   RouterLinkActive],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

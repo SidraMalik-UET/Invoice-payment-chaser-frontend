@@ -1,0 +1,266 @@
+
+<div class="invoice-detail-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <main class="invoice-detail-main">
+
+    <app-header></app-header>
+
+    <div class="detail-content">
+
+      <div class="page-header">
+        <div>
+          <h1>Invoice Details</h1>
+          <p>View and manage your invoice.</p>
+        </div>
+
+        <button class="back-button" (click)="goBack()">
+          ← Back to Invoices
+        </button>
+      </div>
+
+      <div class="loading-state" *ngIf="loading">
+        Loading invoice...
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <ng-container *ngIf="!loading && invoice">
+
+        <div class="alert success" *ngIf="actionMessage">
+          {{ actionMessage }}
+        </div>
+
+        <div class="alert error" *ngIf="actionError">
+          {{ actionError }}
+        </div>
+
+        <!-- Invoice Heading -->
+        <section class="invoice-top-card">
+
+          <div>
+            <span class="small-label">INVOICE NUMBER</span>
+            <h2>{{ invoice.number }}</h2>
+            <span class="status-badge" [ngClass]="'status-' + invoice.status">
+              {{ getStatusLabel(invoice.status) }}
+            </span>
+          </div>
+
+          <div class="invoice-actions">
+
+            <a
+              *ngIf="canEdit"
+              [routerLink]="['/invoices', invoice.id, 'edit']"
+              class="action-button edit-button">
+              Edit Invoice
+            </a>
+
+            <button
+              *ngIf="canSend"
+              class="action-button send-button"
+              [disabled]="actionLoading"
+              (click)="sendInvoice()">
+              Send Invoice
+            </button>
+
+            <button
+              *ngIf="canVoid"
+              class="action-button void-button"
+              [disabled]="actionLoading"
+              (click)="voidInvoice()">
+              Void Invoice
+            </button>
+
+            <button
+              *ngIf="invoice.pdf_path"
+              class="action-button pdf-button"
+              (click)="downloadPdf()">
+              Download PDF
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- Client and Invoice Dates -->
+        <section class="details-grid">
+
+          <div class="detail-card">
+            <h3>Bill To</h3>
+
+            <ng-container *ngIf="invoice.client; else clientMissing">
+              <h4>{{ invoice.client.name }}</h4>
+              <p *ngIf="invoice.client.company">
+                {{ invoice.client.company }}
+              </p>
+              <p *ngIf="invoice.client.email">
+                {{ invoice.client.email }}
+              </p>
+              <p *ngIf="invoice.client.phone">
+                {{ invoice.client.phone }}
+              </p>
+            </ng-container>
+
+            <ng-template #clientMissing>
+              <p>Client details unavailable.</p>
+            </ng-template>
+          </div>
+
+          <div class="detail-card">
+            <h3>Invoice Information</h3>
+
+            <div class="info-row">
+              <span>Issue Date</span>
+              <strong>{{ invoice.issue_date | date:'mediumDate' }}</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Due Date</span>
+              <strong>
+                {{ invoice.due_date ? (invoice.due_date | date:'mediumDate') : 'Not set' }}
+              </strong>
+            </div>
+
+            <div class="info-row">
+              <span>Currency</span>
+              <strong>{{ invoice.currency }}</strong>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Invoice Items -->
+        <section class="detail-card items-card">
+
+          <h3>Invoice Items</h3>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Quantity</th>
+                  <th>Unit Price</th>
+                  <th>Tax</th>
+                  <th>Line Total</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr *ngFor="let item of invoice.items">
+                  <td>{{ item.description }}</td>
+                  <td>{{ item.quantity }}</td>
+                  <td>
+                    {{ item.unit_price | number:'1.2-2' }}
+                    {{ invoice.currency }}
+                  </td>
+                  <td>{{ item.tax_rate }}%</td>
+                  <td>
+                    {{ item.line_total | number:'1.2-2' }}
+                    {{ invoice.currency }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <!-- Totals -->
+        <section class="detail-card totals-card">
+
+          <div class="total-row">
+            <span>Subtotal</span>
+            <strong>
+              {{ invoice.subtotal | number:'1.2-2' }}
+              {{ invoice.currency }}
+            </strong>
+          </div>
+
+          <div class="total-row">
+            <span>Tax</span>
+            <strong>
+              {{ invoice.tax_total | number:'1.2-2' }}
+              {{ invoice.currency }}
+            </strong>
+          </div>
+
+          <div class="total-row">
+            <span>Discount</span>
+            <strong>
+              {{ invoice.discount_total | number:'1.2-2' }}
+              {{ invoice.currency }}
+            </strong>
+          </div>
+
+          <div class="total-row grand-total">
+            <span>Grand Total</span>
+            <strong>
+              {{ invoice.total | number:'1.2-2' }}
+              {{ invoice.currency }}
+            </strong>
+          </div>
+
+          <div class="total-row">
+            <span>Amount Paid</span>
+            <strong>
+              {{ invoice.amount_paid | number:'1.2-2' }}
+              {{ invoice.currency }}
+            </strong>
+          </div>
+
+          <div class="total-row outstanding">
+            <span>Outstanding Balance</span>
+            <strong>
+              {{ outstandingBalance | number:'1.2-2' }}
+              {{ invoice.currency }}
+            </strong>
+          </div>
+
+        </section>
+
+        <!-- Notes -->
+        <section class="detail-card" *ngIf="invoice.notes">
+          <h3>Notes</h3>
+          <p class="notes-text">{{ invoice.notes }}</p>
+        </section>
+
+        <!-- Timeline -->
+        <section class="detail-card timeline-card">
+
+          <h3>Invoice Timeline</h3>
+
+          <div class="timeline">
+
+            <div
+              class="timeline-item"
+              *ngFor="let event of getTimeline()"
+              [class.completed]="event.completed">
+
+              <span class="timeline-dot"></span>
+
+              <div>
+                <strong>{{ event.label }}</strong>
+                <p>
+                  {{ event.date
+                    ? (event.date | date:'medium')
+                    : 'Not yet completed' }}
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </ng-container>
+
+    </div>
+
+  </main>
+
+</div>

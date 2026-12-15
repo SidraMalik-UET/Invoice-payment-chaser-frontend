@@ -1,0 +1,303 @@
+
+<app-header></app-header>
+
+<main class="form-page">
+
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <a routerLink="/clients" class="back-link">
+        ← Back to Clients
+      </a>
+
+      <h1>Add New Client</h1>
+      <p>Add a person or company that your workspace bills.</p>
+    </div>
+  </div>
+
+  <!-- Client Form -->
+  <form [formGroup]="clientForm" (ngSubmit)="saveClient()">
+
+    <!-- Basic Information -->
+    <section class="form-section">
+
+      <h2>Basic Information</h2>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="name">Client Name *</label>
+
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Enter client name"
+          >
+
+          <small
+            class="field-error"
+            *ngIf="f.name.touched && f.name.hasError('required')"
+          >
+            Client name is required.
+          </small>
+
+          <small
+            class="field-error"
+            *ngIf="f.name.touched && f.name.hasError('maxlength')"
+          >
+            Client name cannot exceed 255 characters.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="company">Company</label>
+
+          <input
+            id="company"
+            type="text"
+            formControlName="company"
+            placeholder="Company name"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="client@example.com"
+          >
+
+          <small
+            class="field-error"
+            *ngIf="f.email.touched && f.email.hasError('email')"
+          >
+            Enter a valid email address.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone</label>
+
+          <input
+            id="phone"
+            type="tel"
+            formControlName="phone"
+            placeholder="Phone number"
+          >
+        </div>
+
+        <div class="form-group full-width">
+          <label for="extra_emails">
+            Additional Email Addresses
+          </label>
+
+          <textarea
+            id="extra_emails"
+            formControlName="extra_emails"
+            placeholder="Enter emails separated by commas or new lines"
+          ></textarea>
+
+          <small class="field-hint">
+            Separate multiple email addresses with commas or new lines.
+          </small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Address Information -->
+    <section class="form-section">
+
+      <h2>Address Information</h2>
+
+      <div class="form-grid">
+
+        <div class="form-group full-width">
+          <label for="address_line_1">Address Line 1</label>
+
+          <input
+            id="address_line_1"
+            type="text"
+            formControlName="address_line_1"
+            placeholder="Street address"
+          >
+        </div>
+
+        <div class="form-group full-width">
+          <label for="address_line_2">Address Line 2</label>
+
+          <input
+            id="address_line_2"
+            type="text"
+            formControlName="address_line_2"
+            placeholder="Apartment, suite, etc."
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="city">City</label>
+
+          <input
+            id="city"
+            type="text"
+            formControlName="city"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="state">State / Province</label>
+
+          <input
+            id="state"
+            type="text"
+            formControlName="state"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="postal_code">Postal Code</label>
+
+          <input
+            id="postal_code"
+            type="text"
+            formControlName="postal_code"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country</label>
+
+          <input
+            id="country"
+            type="text"
+            formControlName="country"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="tax_id">Tax ID</label>
+
+          <input
+            id="tax_id"
+            type="text"
+            formControlName="tax_id"
+          >
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Billing Preferences -->
+    <section class="form-section">
+
+      <h2>Billing Preferences</h2>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="default_currency">
+            Default Currency *
+          </label>
+
+          <input
+            id="default_currency"
+            type="text"
+            maxlength="3"
+            formControlName="default_currency"
+            placeholder="USD"
+          >
+
+          <small
+            class="field-error"
+            *ngIf="f.default_currency.touched && f.default_currency.invalid"
+          >
+            Enter a three-letter currency code.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="default_payment_terms_days">
+            Payment Terms (Days) *
+          </label>
+
+          <input
+            id="default_payment_terms_days"
+            type="number"
+            min="0"
+            formControlName="default_payment_terms_days"
+          >
+
+          <small
+            class="field-error"
+            *ngIf="f.default_payment_terms_days.touched && f.default_payment_terms_days.invalid"
+          >
+            Payment terms must be zero or greater.
+          </small>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="notes">Notes</label>
+
+          <textarea
+            id="notes"
+            formControlName="notes"
+            placeholder="Any additional information about this client"
+          ></textarea>
+        </div>
+
+        <div class="form-group full-width checkbox-group">
+
+          <label>
+            <input
+              type="checkbox"
+              formControlName="reminders_enabled"
+            >
+
+            Enable payment reminders for this client
+          </label>
+
+          <small class="field-hint">
+            Turn this off if this client should not receive automatic reminders.
+          </small>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- API Error Message -->
+    <p class="error-message" *ngIf="errorMessage()">
+      {{ errorMessage() }}
+    </p>
+
+    <!-- Form Buttons -->
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="cancel-button"
+        (click)="cancel()"
+        [disabled]="loading()"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        [disabled]="loading()"
+      >
+        {{ loading() ? 'Saving...' : 'Save Client' }}
+      </button>
+
+    </div>
+
+  </form>
+
+</main>

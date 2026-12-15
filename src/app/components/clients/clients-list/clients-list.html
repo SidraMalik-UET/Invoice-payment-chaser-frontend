@@ -1,0 +1,257 @@
+
+<div class="clients-layout">
+
+  <app-sidebar></app-sidebar>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <app-header></app-header>
+
+    <section class="clients-body">
+
+      <!-- Page Heading -->
+      <div class="page-heading">
+
+        <div>
+          <span class="section-eyebrow">YOUR BUSINESS</span>
+          <h1>Clients</h1>
+          <p>Manage the people and companies you bill.</p>
+        </div>
+
+        <a class="create-button" routerLink="/clients/add">
+          + Add Client
+        </a>
+
+      </div>
+
+      <!-- Search and Count -->
+      <div class="toolbar">
+
+        <form class="search-form" (ngSubmit)="searchClients()">
+
+          <span class="search-icon">⌕</span>
+
+          <input
+            type="text"
+            name="search"
+            [(ngModel)]="searchTerm"
+            placeholder="Search by name, company, email or phone..."
+          />
+
+          <button type="submit" class="search-button">
+            Search
+          </button>
+
+          <button
+            type="button"
+            class="clear-button"
+            *ngIf="searchTerm"
+            (click)="clearSearch()"
+          >
+            Clear
+          </button>
+
+        </form>
+
+        <span class="client-count">
+          {{ totalClients() }} Clients
+        </span>
+
+      </div>
+
+      <!-- Loading -->
+      <div class="state-card" *ngIf="loading()">
+
+        <div class="loader"></div>
+        <p>Loading clients...</p>
+
+      </div>
+
+      <!-- Error -->
+      <div class="state-card error-state" *ngIf="!loading() && errorMessage()">
+
+        <div class="state-icon">!</div>
+
+        <h3>Something went wrong</h3>
+
+        <p>{{ errorMessage() }}</p>
+
+        <button class="retry-button" (click)="loadClients(currentPage())">
+          Try Again
+        </button>
+
+      </div>
+
+      <!-- Client Table -->
+      <div
+        class="table-card"
+        *ngIf="!loading() && !errorMessage() && clients().length > 0"
+      >
+
+        <div class="table-responsive">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>CLIENT</th>
+                <th>EMAIL</th>
+                <th>PHONE</th>
+                <th>CURRENCY</th>
+                <th>REMINDERS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let client of clients()">
+
+                <td>
+                  <div class="client-cell">
+
+                    <div class="client-avatar">
+                      {{ client.name.charAt(0).toUpperCase() }}
+                    </div>
+
+                    <div>
+                      <strong>{{ client.name }}</strong>
+                      <span>{{ client.company || 'Individual client' }}</span>
+                    </div>
+
+                  </div>
+                </td>
+
+                <td>
+                  {{ client.email || '—' }}
+                </td>
+
+                <td>
+                  {{ client.phone || '—' }}
+                </td>
+
+                <td>
+                  <span class="currency-badge">
+                    {{ client.default_currency }}
+                  </span>
+                </td>
+
+                <td>
+                  <span
+                    class="reminder-badge"
+                    [class.reminders-off]="!client.reminders_enabled"
+                  >
+                    {{ client.reminders_enabled ? 'Enabled' : 'Muted' }}
+                  </span>
+                </td>
+
+                <td>
+                  
+<div class="actions">
+
+  <!-- View Client -->
+  <button
+    type="button"
+    [routerLink]="['/clients', client.id]"
+  >
+    View
+  </button>
+
+  <!-- Edit Client -->
+  <button
+    type="button"
+    [routerLink]="['/clients', client.id, 'edit']"
+  >
+    Edit
+  </button>
+
+  <!-- Delete Client -->
+  <button
+    class="delete-action"
+    (click)="deleteClient(client)"
+  >
+    Delete
+  </button>
+
+</div>
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+
+          <span>
+            Page {{ currentPage() }} of {{ lastPage() }}
+          </span>
+
+          <div class="pagination-buttons">
+
+            <button
+              (click)="previousPage()"
+              [disabled]="currentPage() === 1"
+            >
+              ← Previous
+            </button>
+
+            <button
+              (click)="nextPage()"
+              [disabled]="currentPage() === lastPage()"
+            >
+              Next →
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Empty State -->
+      <div
+        class="empty-state"
+        *ngIf="!loading() && !errorMessage() && clients().length === 0"
+      >
+
+        <div class="empty-icon">▣</div>
+
+        <h2>
+          {{ searchTerm ? 'No matching clients found' : 'No clients yet' }}
+        </h2>
+
+        <p>
+          {{ searchTerm
+            ? 'Try searching with a different name, email or phone number.'
+            : 'Your clients will appear here once you add your first client.'
+          }}
+        </p>
+
+        <a
+          class="create-button"
+          routerLink="/clients/add"
+          *ngIf="!searchTerm"
+        >
+          + Add Your First Client
+        </a>
+
+      </div>
+
+      <footer class="page-footer">
+        <span>InvoiceFlow</span>
+        <span>Designed for better business management.</span>
+      </footer>
+
+    </section>
+
+  </main>
+
+</div>
+

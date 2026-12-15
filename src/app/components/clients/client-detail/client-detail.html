@@ -1,0 +1,258 @@
+
+<div class="clients-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">I</div>
+      <span>Invoice<span class="brand-light">Flow</span></span>
+    </div>
+
+    <div class="nav-section">
+      <p class="nav-label">MAIN MENU</p>
+
+      <a class="nav-item" routerLink="/dashboard">
+        <span>▦</span> Dashboard
+      </a>
+
+      <a class="nav-item">
+        <span>▤</span> Invoices
+      </a>
+
+      <a class="nav-item">
+        <span>↗</span> Payments
+      </a>
+
+      <a class="nav-item">
+        <span>◷</span> Payment Reminders
+      </a>
+
+      <a class="nav-item active" routerLink="/clients">
+        <span>▣</span> Customers
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <p class="nav-label">PREFERENCES</p>
+      <a class="nav-item">
+        <span>⚙</span> Settings
+      </a>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="help-box">
+        <div class="help-icon">?</div>
+        <strong>Need assistance?</strong>
+        <p>We're here to help you manage your business.</p>
+      </div>
+
+      <p class="sidebar-footer">InvoiceFlow © 2026</p>
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <app-header></app-header>
+
+    <section class="detail-body">
+
+      <!-- Loading -->
+      <div class="state-card" *ngIf="loading()">
+        <div class="loader"></div>
+        <p>Loading client details...</p>
+      </div>
+
+      <!-- Error -->
+      <div class="state-card error-state"
+           *ngIf="!loading() && errorMessage()">
+
+        <h3>Something went wrong</h3>
+        <p>{{ errorMessage() }}</p>
+
+        <button class="primary-button" (click)="goBack()">
+          Back to Clients
+        </button>
+
+      </div>
+
+      <!-- Client Details -->
+      <ng-container *ngIf="!loading() && client() as c">
+
+        <div class="page-heading">
+
+          <div>
+            <span class="section-eyebrow">YOUR BUSINESS / CLIENTS</span>
+            <h1>Client Details</h1>
+            <p>View your client's information and billing preferences.</p>
+          </div>
+
+          <div class="heading-actions">
+            <button class="back-button" (click)="goBack()">
+              ← Back
+            </button>
+
+            <button class="primary-button" (click)="editClient()">
+              Edit Client
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+
+          <div class="profile-avatar">
+            {{ c.name.charAt(0).toUpperCase() }}
+          </div>
+
+          <div class="profile-info">
+            <h2>{{ c.name }}</h2>
+
+            <p>{{ c.company || 'Individual Client' }}</p>
+
+            <span class="status-badge"
+                  [class.muted]="!c.reminders_enabled">
+              {{ c.reminders_enabled
+                ? 'Reminders Enabled'
+                : 'Reminders Muted' }}
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Contact Information -->
+        <div class="detail-card">
+
+          <h3>Contact Information</h3>
+
+          <div class="detail-grid">
+
+            <div class="detail-item">
+              <label>Email Address</label>
+              <p>{{ c.email || 'Not provided' }}</p>
+            </div>
+
+            <div class="detail-item">
+              <label>Phone Number</label>
+              <p>{{ c.phone || 'Not provided' }}</p>
+            </div>
+
+            <div class="detail-item full-width">
+              <label>Additional Email Addresses</label>
+              <p>
+                {{ c.extra_emails?.join(', ') || 'Not provided' }}
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Address -->
+        <div class="detail-card">
+
+          <h3>Billing Address</h3>
+
+          <div class="detail-grid">
+
+            <div class="detail-item full-width">
+              <label>Address</label>
+              <p>{{ c.address_line_1 || 'Not provided' }}</p>
+            </div>
+
+            <div class="detail-item">
+              <label>Address Line 2</label>
+              <p>{{ c.address_line_2 || 'Not provided' }}</p>
+            </div>
+
+            <div class="detail-item">
+              <label>City</label>
+              <p>{{ c.city || 'Not provided' }}</p>
+            </div>
+
+            <div class="detail-item">
+              <label>State</label>
+              <p>{{ c.state || 'Not provided' }}</p>
+            </div>
+
+            <div class="detail-item">
+              <label>Postal Code</label>
+              <p>{{ c.postal_code || 'Not provided' }}</p>
+            </div>
+
+            <div class="detail-item">
+              <label>Country</label>
+              <p>{{ c.country || 'Not provided' }}</p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Billing Preferences -->
+        <div class="detail-card">
+
+          <h3>Billing Preferences</h3>
+
+          <div class="detail-grid">
+
+            <div class="detail-item">
+              <label>Tax ID</label>
+              <p>{{ c.tax_id || 'Not provided' }}</p>
+            </div>
+
+            <div class="detail-item">
+              <label>Default Currency</label>
+              <p>{{ c.default_currency }}</p>
+            </div>
+
+            <div class="detail-item">
+              <label>Payment Terms</label>
+              <p>{{ c.default_payment_terms_days }} days</p>
+            </div>
+
+            <div class="detail-item">
+              <label>Payment Reminders</label>
+              <p>{{ c.reminders_enabled ? 'Enabled' : 'Muted' }}</p>
+            </div>
+
+            <div class="detail-item full-width">
+              <label>Notes</label>
+              <p>{{ c.notes || 'No notes available' }}</p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Invoice Section -->
+        <div class="detail-card">
+
+          <h3>Invoice History</h3>
+
+          <div class="invoice-empty">
+            <div class="invoice-icon">▤</div>
+            <h4>Invoice history</h4>
+            <p>
+              Client invoices will appear here when the invoice
+              module is connected.
+            </p>
+          </div>
+
+        </div>
+
+      </ng-container>
+
+      <footer class="page-footer">
+        <span>InvoiceFlow</span>
+        <span>Designed for better business management.</span>
+      </footer>
+
+    </section>
+
+  </main>
+
+</div>
